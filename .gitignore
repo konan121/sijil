@@ -1,0 +1,8 @@
+# never public: form templates, full server code, working notes
+source/st-form.*
+server/Code*.gs
+TASK.md
+.DS_Store
+source/signature-original.*
+versions/
+previews/
