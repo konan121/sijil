@@ -1,9 +1,12 @@
 <!doctype html>
+<!-- السجل التفاعلي 1.4 — تصميم وتنفيذ: أ. أحمد بن علي البلوشي — جميع الحقوق محفوظة © 2026 -->
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f3f5f2" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f1715" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0f3d4a" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b2e38" media="(prefers-color-scheme: dark)">
 <meta name="description" content="سجل الدرجات التفاعلي — مادة اللغة الإنجليزية">
+<meta name="author" content="أ. أحمد بن علي البلوشي">
+<meta name="copyright" content="تصميم وتنفيذ: أ. أحمد بن علي البلوشي — جميع الحقوق محفوظة © 2026">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -12,9 +15,21 @@
 <meta name="apple-mobile-web-app-title" content="السجل التفاعلي">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 </head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+<symbol id="i-voice" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5"/></symbol>
+<symbol id="i-fill" viewBox="0 0 24 24"><path d="M12 4v10.5M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19h14"/></symbol>
+<symbol id="i-miss" viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="15" rx="2" stroke-dasharray="3 2.6"/><path d="M12 9v4"/><path d="M12 16h.01"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 6.5 5 10.5l4 4"/><path d="M5 10.5h9.5a4.5 4.5 0 0 1 0 9H12"/></symbol>
+<symbol id="i-board" viewBox="0 0 24 24"><path d="M4 19.5h16"/><path d="M6.5 16.5v-5M11 16.5V7M15.5 16.5v-7M20 16.5V12"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M12 8v5M9.5 10.5h5"/><path d="M11 18h2"/></symbol>
+<symbol id="i-msg" viewBox="0 0 24 24"><path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-8l-4.5 3.5V16H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M8.5 9.5h7M8.5 12.5h4"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3.5v11M8 7.5l4-4 4 4"/><path d="M6.5 11H6a1 1 0 0 0-1 1v7.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V12a1 1 0 0 0-1-1h-.5"/></symbol>
+</svg>
 <title>السجل التفاعلي</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;700&family=IBM+Plex+Mono:wght@500&family=Amiri:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;700&family=IBM+Plex+Mono:wght@500;600;700&family=Amiri:wght@400;700&display=swap">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
@@ -263,23 +278,157 @@ pre.payload{max-height:140px;overflow:auto;background:var(--sunk);border-radius:
   .classhead h2{font-size:22px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* ===== 1.4 «دفتر المعلم» — تصميم وتنفيذ: أ. أحمد بن علي البلوشي — جميع الحقوق محفوظة © 2026 =====
+   Paper, ink and a teacher's red pen; the cover band on top in the deep sea colour of Sohar.
+   This layer only restyles: every id, class and behaviour of 1.2.1 stays as it was. */
+:root{
+  --paper:#f4eee1; --surface:#fffcf5; --sunk:#efe7d6; --line:#e2d7c1; --rule:#ebe2cf;
+  --ink:#1d2b3a; --ink-2:#4e5b6b; --ink-3:#878b93;
+  --top:#0f3d4a; --top-ink:#f6f0e3;
+  --brand:#0f3d4a; --brand-ink:#fffcf5;
+  --accent:#a8322a; --accent-soft:#f6e3dd; --focus:#2c5aa0;
+  --A:#2f6e46; --B:#2c5aa0; --C:#946600; --D:#c5620f; --F:#a8322a;
+  --k-clt1:#dcd5ee; --k-clt2:#f0d8c6; --k-spk:#d1e3ea; --k-rdg:#d6e7cd; --k-wrt:#eee1b0; --k-gv:#ebd2db;
+  --k-ca:#efe4bb; --k-test:#d3e4c4; --k-tot:#d2dae9;
+  --display:"Amiri","IBM Plex Sans Arabic",serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#12161d; --surface:#191e27; --sunk:#212734; --line:#2e3545; --rule:#222937;
+  --ink:#ece5d5; --ink-2:#b6af9f; --ink-3:#878377;
+  --top:#0b2e38; --top-ink:#ece5d5;
+  --brand:#3d8798; --brand-ink:#0f1318;
+  --accent:#e0705c; --accent-soft:#3b2421; --focus:#8fb0ea;
+  --A:#6dbb88; --B:#8fb0ea; --C:#d9b23a; --D:#e88a45; --F:#ef6b5e;
+  --k-clt1:#3a3666; --k-clt2:#5e3e2d; --k-spk:#244b58; --k-rdg:#2e5329; --k-wrt:#574c1f; --k-gv:#583046;
+  --k-ca:#544a1b; --k-test:#334f28; --k-tot:#323f56;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#12161d; --surface:#191e27; --sunk:#212734; --line:#2e3545; --rule:#222937;
+  --ink:#ece5d5; --ink-2:#b6af9f; --ink-3:#878377;
+  --top:#0b2e38; --top-ink:#ece5d5;
+  --brand:#3d8798; --brand-ink:#0f1318;
+  --accent:#e0705c; --accent-soft:#3b2421; --focus:#8fb0ea;
+  --A:#6dbb88; --B:#8fb0ea; --C:#d9b23a; --D:#e88a45; --F:#ef6b5e;
+  --k-clt1:#3a3666; --k-clt2:#5e3e2d; --k-spk:#244b58; --k-rdg:#2e5329; --k-wrt:#574c1f; --k-gv:#583046;
+  --k-ca:#544a1b; --k-test:#334f28; --k-tot:#323f56;
+  color-scheme:dark}
+
+body{background:var(--paper)}
+h1,h2,h3{font-family:var(--display);font-weight:700}
+.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.btn{border-radius:6px}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.input{border-radius:6px}
+
+/* the cover band, with the red double rule of an account book under it */
+.topbar{background:var(--top);color:var(--top-ink);border-bottom:4px double var(--accent)}
+.topbar h1{font-size:23px;color:var(--top-ink)}
+.topbar .btn{background:transparent;border-color:color-mix(in srgb,var(--top-ink) 32%,transparent);color:var(--top-ink)}
+.topbar .btn:hover{background:color-mix(in srgb,var(--top-ink) 10%,transparent);border-color:color-mix(in srgb,var(--top-ink) 55%,transparent)}
+
+/* login: a ruled page with a red margin line */
+.login-card{position:relative;overflow:hidden;border-radius:10px;padding:0 0 16px;gap:16px;
+  background-color:var(--surface);background-image:repeating-linear-gradient(to bottom,transparent 0 31px,var(--rule) 31px 32px);
+  box-shadow:0 1px 0 var(--line),0 18px 36px -24px rgba(29,43,58,.45)}
+.login-card::before{content:"";position:absolute;top:0;bottom:0;right:22px;border-right:1.5px solid color-mix(in srgb,var(--accent) 50%,transparent)}
+.login-card>*{position:relative;margin-right:38px;margin-left:24px}
+/* the cover band carries the school's own heading, as on its official forms */
+.login-card>.login-head{margin:0;padding:16px 24px 13px;background:var(--top);color:var(--top-ink);border-bottom:4px double var(--accent);text-align:center}
+.dibaja{display:grid;font-family:var(--display);font-size:14px;line-height:1.5;color:color-mix(in srgb,var(--top-ink) 80%,transparent)}
+.dibaja b{margin-top:3px;font-size:17px;font-weight:700;color:var(--top-ink);text-wrap:balance}
+.nw{white-space:nowrap}
+/* the title sits on the page, with the stamp pressed beside it */
+.login-title{display:grid;grid-template-columns:1fr auto;grid-template-areas:"t m" "s m";align-items:center;column-gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.login-title h1{grid-area:t;font-size:31px!important;color:var(--ink)}
+.login-title>.muted{grid-area:s}
+.login-title .stamp{grid-area:m;width:56px;height:56px;color:var(--brand);transform:rotate(-8deg)}
+.pin-dots span{border-color:var(--ink)}
+.pin-dots span.on{background:var(--ink)}
+.pad{gap:9px}
+.pad button{height:54px;border-radius:6px;background:var(--surface);border:1px solid var(--line);box-shadow:0 1px 0 var(--line);color:var(--ink);font-weight:700}
+.grid input{font-weight:600}
+.pad button:hover{border-color:var(--ink-3)}
+#btnInstall{color:var(--accent);font-weight:600}
+.demo-note{border-radius:6px}
+
+/* sign-off: the designer, his calligraphic mark in the middle, the principal */
+.credit{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px 12px;border-top:1px solid var(--line);padding-top:12px}
+.sign{display:grid;justify-items:center;text-align:center;font-size:13px;line-height:1.6;color:var(--ink-2)}
+.sign b{font-size:14px;line-height:1.5;font-weight:600;color:var(--ink)}
+.credit .sig{justify-self:center}
+.rights{grid-column:1/-1;text-align:center;font-size:11px;color:var(--ink-3)}
+.sig{display:block;flex:none;width:38px;height:58px;background:var(--ink);opacity:.72;
+  -webkit-mask:url(signature.png) center/contain no-repeat;mask:url(signature.png) center/contain no-repeat}
+.credit-app{display:flex;align-items:center;justify-content:center;gap:10px;padding-block:10px 22px;font-size:11.5px;color:var(--ink-3);border-top:1px solid var(--line)}
+.credit-app .sig{width:22px;height:34px;opacity:.6}
+
+/* app */
+.chip{border-radius:6px;background:var(--surface)}
+.chip[aria-pressed="true"]{background:var(--top);border-color:var(--top);color:var(--top-ink)}
+.classhead h2{font-size:30px}
+.tab{font-weight:600}
+.tab[aria-selected="true"]{border-color:var(--accent)}
+.card,.kpi{border-radius:8px}
+.kpi b{font-family:var(--display);font-size:30px}
+.tablewrap{border-radius:6px}
+.grid thead tr.g th{font-family:var(--display);font-size:14px;font-weight:700}
+.gridtools2,.fillpop{border-radius:8px}
+.modal .card{border-radius:10px}
+.toast,.tip{border-radius:8px}
+/* the letter grade, circled in pen as a teacher would */
+.lg{display:inline-flex;align-items:center;justify-content:center;width:25px;min-width:25px;height:25px;padding:0;border-radius:50%;
+  background:transparent!important;border:1.6px solid currentColor;font:700 14px/1 var(--display)}
+.lg.A{color:var(--A)}.lg.B{color:var(--B)}.lg.C{color:var(--C)}.lg.D{color:var(--D)}.lg.F{color:var(--F)}
+
+/* phone: the grades come first — one tidy row of tools that scrolls sideways */
+@media (max-width:640px){
+  .topbar .wrap{padding-block:8px;gap:4px 10px}
+  .topbar h1{font-size:20px}
+  .topbar .who{gap:6px}
+  .topbar .btn{padding:5px 10px;font-size:13px}
+  .login-card>*{margin-right:34px;margin-left:18px}
+  .login-card>.login-head{padding:13px 16px 11px}
+  .dibaja{font-size:12.5px}
+  .dibaja b{font-size:15.5px}
+  .login-title h1{font-size:27px!important}
+  .login-title .stamp{width:48px;height:48px}
+  .credit{column-gap:8px}
+  .sign{font-size:12px}
+  .sign b{font-size:12.5px}
+  .rail{padding-block:10px 2px}
+  .classhead{padding-block:6px 8px;gap:2px 12px}
+  .classhead h2{font-size:25px}
+  .meta{gap:4px 10px;font-size:12px}
+  .tab{padding:8px 12px}
+  .panel{padding-block:12px 28px}
+  .gridtools{gap:6px 10px;margin-bottom:8px}
+  .gridtools .progress{flex-basis:100%;min-width:0}
+  .gridtools2{flex-wrap:nowrap;overflow-x:auto;padding:6px 8px;margin-bottom:8px;scrollbar-width:none;
+    -webkit-mask-image:linear-gradient(to left,transparent 0,#000 28px);mask-image:linear-gradient(to left,transparent 0,#000 28px)}
+  .gridtools2::-webkit-scrollbar{display:none}
+  .gridtools2>*{flex:none}
+  .gridtools2 .btn{padding:6px 10px;font-size:13px}
+  .credit-app{flex-direction:column;gap:4px;text-align:center}
+}
 </style>
 
 <!-- ================= LOGIN ================= -->
 <section id="login">
   <div class="login-card">
-    <div class="login-head">
-      <div class="ledger-mark" aria-hidden="true"><i style="height:40%"></i><i style="height:70%"></i><i style="height:55%"></i><i style="height:95%"></i><i style="height:80%;background:var(--accent)"></i></div>
+    <div class="login-head"><div class="dibaja"><span>سلطنة عُمان</span><span>وزارة التعليم</span><span>المديرية العامة للتعليم بمحافظة شمال الباطنة</span><b>مدرسة صحار بن العباس للبنين <span class="nw">(٥–١٠)</span></b></div></div>
+    <div class="login-title"><svg class="stamp" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="32" cy="32" r="24.5" fill="none" stroke="currentColor" stroke-width="1"/><text x="32" y="41" text-anchor="middle" font-family="Amiri,serif" font-weight="700" font-size="22" fill="currentColor">سجل</text></svg>
       <h1 style="font-size:24px">سجل الدرجات التفاعلي</h1>
       <div class="muted small">مادة اللغة الإنجليزية · أدخل رقمك السري لفتح صفوفك</div>
     </div>
     <div class="pin-dots" id="pinDots"><span></span><span></span><span></span><span></span></div>
     <div class="pad" id="pad"></div>
     <div class="login-msg" id="loginMsg" role="status"></div>
-    <button class="btn ghost small" id="btnInstall" type="button" style="justify-self:center">📲 أضِف السجل إلى الشاشة الرئيسية</button>
+    <button class="btn ghost small" id="btnInstall" type="button" style="justify-self:center"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg> أضِف السجل إلى الشاشة الرئيسية</button>
     <div class="demo-note" id="demoNote">
       <b>نسخة تجريبية ببيانات وهمية.</b> جرّب: معلم الخامس <span class="num">1111</span> · معلم الثامن <span class="num">2222</span> · منسّق القسم (استيراد الملف وإدارة الأرقام السرية) <span class="num">0000</span>
     </div>
+    <div class="credit"><div class="sign me"><small>تصميم وتنفيذ</small><b>أ. أحمد بن علي البلوشي</b></div><span class="sig" role="img" aria-label="توقيع أ. أحمد بن علي البلوشي"></span><div class="sign pr"><small>مدير المدرسة</small><b title="أ. محمد بن سالمين المزروعي">أ. محمد المزروعي</b></div><div class="rights">جميع الحقوق محفوظة © 2026</div></div>
   </div>
 </section>
 
@@ -292,14 +441,14 @@ pre.payload{max-height:140px;overflow:auto;background:var(--sunk);border-radius:
       <div class="who">
         <span id="whoName" class="small"></span>
         <button class="btn" id="btnSTForm" title="استمارة تحليل نتيجة الاختبار القصير">تحليل الاختبار القصير</button>
-        <button class="btn" id="btnDash" hidden>📊 لوحة الرصد</button>
+        <button class="btn" id="btnDash" hidden><svg class="ic" aria-hidden="true"><use href="#i-board"/></svg> لوحة الرصد</button>
         <button class="btn" id="btnAdmin" hidden>الإدارة</button>
         <button class="btn" id="btnLogout">خروج</button>
       </div>
     </div>
   </header>
   <main class="wrap">
-    <div class="robanner" id="roBanner" hidden><b>⚠ لا يمكن الحفظ من هذا الحساب.</b> رفض السجل حفظ هذه الدرجات (قد يكون الصف ليس من صفوفك أو الدرجة خارج الحد). الدرجات محفوظة مؤقتًا في هذا الجهاز ولن تضيع، وستُرسل تلقائيًا عند فتح السجل بعد منحك الصلاحية. راجع منسّق القسم.</div>
+    <div class="robanner" id="roBanner" hidden><b>⚠︎ لا يمكن الحفظ من هذا الحساب.</b> رفض السجل حفظ هذه الدرجات (قد يكون الصف ليس من صفوفك أو الدرجة خارج الحد). الدرجات محفوظة مؤقتًا في هذا الجهاز ولن تضيع، وستُرسل تلقائيًا عند فتح السجل بعد منحك الصلاحية. راجع منسّق القسم.</div>
     <nav class="rail" id="rail" aria-label="الصفوف"></nav>
     <div class="classhead" id="classHead"></div>
     <div class="tabs" role="tablist">
@@ -309,6 +458,7 @@ pre.payload{max-height:140px;overflow:auto;background:var(--sunk);border-radius:
     </div>
     <div class="panel" id="panel"></div>
   </main>
+  <footer class="credit-app wrap"><span>تصميم وتنفيذ: أ. أحمد بن علي البلوشي — جميع الحقوق محفوظة © 2026</span><span class="sig" aria-hidden="true"></span></footer>
 </section>
 
 <!-- ================= ADMIN ================= -->
@@ -353,18 +503,18 @@ pre.payload{max-height:140px;overflow:auto;background:var(--sunk);border-radius:
   <main class="wrap panel"><div id="dashBody"></div></main>
 </section>
 <div class="modal" id="installModal" hidden><div class="card guide">
-  <h3>📲 السجل كأنه تطبيق على هاتفك</h3>
-  <div><b>iPhone (Safari):</b><ol><li>افتح رابط السجل في <b>Safari</b>.</li><li>اضغط زر المشاركة ⬆️ أسفل الشاشة.</li><li>اختر <b>«إضافة إلى الشاشة الرئيسية»</b> ثم <b>«إضافة»</b>.</li></ol></div>
+  <h3>السجل كأنه تطبيق على هاتفك</h3>
+  <div><b>iPhone (Safari):</b><ol><li>افتح رابط السجل في <b>Safari</b>.</li><li>اضغط زر المشاركة <svg class="ic" aria-hidden="true"><use href="#i-share"/></svg> أسفل الشاشة.</li><li>اختر <b>«إضافة إلى الشاشة الرئيسية»</b> ثم <b>«إضافة»</b>.</li></ol></div>
   <div><b>Android (Chrome):</b><ol><li>افتح رابط السجل في <b>Chrome</b>.</li><li>اضغط ⋮ أعلى الشاشة.</li><li>اختر <b>«إضافة إلى الشاشة الرئيسية»</b> ثم <b>«إضافة»</b>.</li></ol></div>
   <div class="muted small">تظهر أيقونة «السجل التفاعلي» بين تطبيقاتك، وتفتح السجل مباشرة.</div>
   <button class="btn primary" id="btnInstallClose" type="button">تم</button>
 </div></div>
 <div class="modal ph-modal" id="phModal" hidden><div class="card">
-  <h3>📷 نقل الدرجات من صورة الكشف الورقي</h3>
+  <h3>نقل الدرجات من صورة الكشف الورقي</h3>
   <div id="phStep1" style="display:grid;gap:12px">
     <div class="small muted">1) اختر البنود المكتوبة في الصورة · 2) صوّر الكشف أو اختر صورته · 3) راجع الأرقام ثم اعتمد. لا يُحفظ شيء قبل الاعتماد.</div>
     <div class="ph-cols" id="phCols"></div>
-    <label class="btn primary" style="justify-self:start">📷 تصوير / اختيار صورة<input type="file" id="phFile" accept="image/*" capture="environment" hidden></label>
+    <label class="btn primary" style="justify-self:start"><svg class="ic" aria-hidden="true"><use href="#i-cam"/></svg> تصوير / اختيار صورة<input type="file" id="phFile" accept="image/*" capture="environment" hidden></label>
     <div class="small muted">نصيحة: صوّر الكشف من فوق، كاملًا، في إضاءة جيدة، وبدون ظل.</div>
   </div>
   <div id="phBusy" class="ph-busy" hidden><i></i><span>جارٍ قراءة الدرجات من الصورة… (10–30 ثانية)</span></div>
@@ -412,6 +562,8 @@ window.addEventListener("error",e=>{try{const d=document.createElement("pre");d.
     if(!j||j.ok!==true)throw fail(j&&j.code,j&&j.error);
     return j.result;
   };
+  // 1.4: the signed session (valid 30 days on the server) is kept on this device until «خروج».
+  const TK="sijil.session",keep=t=>{try{t?localStorage.setItem(TK,t):localStorage.removeItem(TK)}catch(e){}};
   let token=null,ver=0,classCb=null,cfgCb=null,pollT=null,readyRes;const ready=new Promise(r=>readyRes=r);
   const docOf=d=>({id:d._cid,data:()=>d});
   function emit(list,type){if(classCb&&list.length)classCb({empty:false,docChanges:()=>list.map(d=>({type,doc:docOf(d)}))})}
@@ -422,10 +574,12 @@ window.addEventListener("error",e=>{try{const d=document.createElement("pre");d.
   }
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&token)poll()});
   window.GAS={run,token:()=>token,
-    async login(pin){const r=await run("login",pin);if(r.error)return r;token=r.token;
+    async login(pin){const r=await run("login",pin);if(r.error)return r;token=r.token;keep(token);
       const d=await run("load",token);ver=d.ver;r.data=d;return r},
     start(d){emit(d.classes,"added");if(d.config&&cfgCb)cfgCb({exists:true,data:()=>d.config});readyRes();pollT=setTimeout(poll,8000)},
-    stop(){token=null;clearTimeout(pollT)},
+    stop(){token=null;keep(null);clearTimeout(pollT)},
+    saved(){try{return localStorage.getItem(TK)}catch(e){return null}},
+    async resume(){const t=this.saved();if(!t)return null;token=t;const d=await run("load",t);ver=d.ver;return {token:t,admin:!!d.admin,teacher:d.teacher||null,data:d}},
     asset:async name=>{await ready;return run("getAsset",token,name)}};
   const db={
     collection:()=>({onSnapshot(cb){classCb=cb;return()=>{classCb=null}}}),
@@ -623,7 +777,7 @@ function mergeCells2(a,b){const o=JSON.parse(JSON.stringify(a||{}));for(const c 
 function showReadOnly(){
   SH.readonly=true;clearTimeout(retryT);persistPending();
   const b=$("#roBanner");if(b)b.hidden=false;
-  setSaved("⚠ رُفض الحفظ");updatePending();
+  setSaved("⚠︎ رُفض الحفظ");updatePending();
 }
 const cidOf=id=>String(id).replace(/[^A-Za-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
 const nowT=()=>new Date().toLocaleTimeString("ar-OM",{hour:"2-digit",minute:"2-digit"});
@@ -652,7 +806,7 @@ async function saveNow(){
 window.addEventListener("beforeunload",e=>{if(SH.db&&(countCells(SH.cells)||countCells(SH.inflight)||SH.dirty.size)){e.preventDefault();e.returnValue=""}});
 function mergeCells(a,b){const o=JSON.parse(JSON.stringify(a||{}));for(const r in b||{}){o[r]=Object.assign(o[r]||{},b[r])}return o}
 let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(async()=>{
-  try{localStorage.setItem(STORE_KEY,JSON.stringify(SH.db?{...DB,wbB64:null}:DB));if(!SH.db)setSaved("✓ حُفظ في هذا الجهاز "+nowT())}catch(e){if(!SH.db)setSaved("⚠ تعذّر الحفظ في المتصفح")}
+  try{localStorage.setItem(STORE_KEY,JSON.stringify(SH.db?{...DB,wbB64:null}:DB));if(!SH.db)setSaved("✓ حُفظ في هذا الجهاز "+nowT())}catch(e){if(!SH.db)setSaved("⚠︎ تعذّر الحفظ في المتصفح")}
   if(SH.db)await flushShared();
 },SH.db?2500:400)}
 
@@ -687,7 +841,7 @@ async function flushOnce(){
     failCount++;
     setSaved("… جارٍ إعادة الحفظ");
     clearTimeout(retryT);retryT=setTimeout(()=>flushShared(),Math.min(30000,3000*failCount));
-    if(failCount>=3){const m="⚠ لم يُحفظ في السجل المشترك بعد ("+(e&&e.code||"خطأ")+"). ستُعاد المحاولة تلقائيًا؛ لا تغلق الصفحة.";setSaved(m);toast(m,7000)}
+    if(failCount>=3){const m="⚠︎ لم يُحفظ في السجل المشترك بعد ("+(e&&e.code||"خطأ")+"). ستُعاد المحاولة تلقائيًا؛ لا تغلق الصفحة.";setSaved(m);toast(m,7000)}
   }
 }
 async function initShared(){
@@ -730,7 +884,7 @@ async function initShared(){
       if(touchedCur&&typing)SH.pendingRender=true;else{renderRail();renderClass()}
     }
     setSaved("✓ متصل بالسجل المشترك");
-  },e=>{setSaved("⚠ تعذّر الاتصال بالسجل المشترك");console.warn(e)});
+  },e=>{setSaved("⚠︎ تعذّر الاتصال بالسجل المشترك");console.warn(e)});
   document.addEventListener("focusout",()=>setTimeout(()=>{if(SH.pendingRender&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#grid"))){SH.pendingRender=false;renderRail();renderClass()}},50));
 }
 async function ensureWorkbook(){
@@ -794,14 +948,26 @@ async function tryLogin(){
   try{
     const r=await GAS.login(p);
     if(r.error){$("#loginMsg").style.color="";$("#loginMsg").textContent=r.error;return}
-    $("#loginMsg").textContent="";$("#loginMsg").style.color="";
-    DB={demo:false,fileName:(r.data.config&&r.data.config.fileName)||null,wbB64:null,admin:(r.data.config&&r.data.config.admin)||null,teachers:(r.data.config&&r.data.config.teachers)||{},classes:[]};
-    UI.isAdmin=!!r.admin;UI.teacher=r.teacher||null;
-    GAS.start(r.data);openApp();
-    if(countCells(SH.cells))setTimeout(()=>flushShared(),500);
+    enterApp(r);
   }catch(e){$("#loginMsg").style.color="";$("#loginMsg").textContent="تعذّر الاتصال بالسجل — تحقق من الإنترنت وحاول مرة أخرى"}
   finally{loggingIn=false}
 }
+function enterApp(r){
+  $("#loginMsg").textContent="";$("#loginMsg").style.color="";
+  DB={demo:false,fileName:(r.data.config&&r.data.config.fileName)||null,wbB64:null,admin:(r.data.config&&r.data.config.admin)||null,teachers:(r.data.config&&r.data.config.teachers)||{},classes:[]};
+  UI.isAdmin=!!r.admin;UI.teacher=r.teacher||null;
+  GAS.start(r.data);openApp();
+  if(countCells(SH.cells))setTimeout(()=>flushShared(),500);
+}
+async function resumeSession(){
+  if(!window.GAS||!GAS.saved||!GAS.saved()||loggingIn||$("#login").hidden)return;
+  loggingIn=true;$("#loginMsg").style.color="var(--ink-2)";$("#loginMsg").textContent="جارٍ فتح سجلك…";
+  try{const r=await GAS.resume();$("#loginMsg").textContent="";$("#loginMsg").style.color="";if(r)enterApp(r)}
+  catch(e){const auth=e&&e.code==="auth";if(auth)GAS.stop();$("#loginMsg").style.color="";
+    $("#loginMsg").textContent=auth?"انتهت الجلسة — ادخل برقمك السري مرة أخرى":"تعذّر الاتصال بالسجل — تحقق من الإنترنت وحاول مرة أخرى"}
+  finally{loggingIn=false}
+}
+window.addEventListener("online",()=>resumeSession());
 window.gbSessionExpired=()=>{toast("انتهت الجلسة — ادخل برقمك السري مرة أخرى",5000);logout()};
 function logout(){window.GAS&&GAS.stop();UI.teacher=null;UI.isAdmin=false;UI.cls=null;$("#dash").hidden=true;$("#app").hidden=true;$("#admin").hidden=true;$("#stform").hidden=true;$("#login").hidden=false;$("#demoNote").hidden=!DB.demo}
 
@@ -876,23 +1042,23 @@ function renderGrid(c){
     <div class="gridtools2">
       <label for="colSel">البند</label>
       <select class="input" id="colSel">${[...c.comps.map((k,ci)=>`<option value="${ci}">${esc(dispLabel(k))} (${k.max})</option>`),`<option value="${c.comps.length}">Test (${c.testMax})</option>`].join("")}</select>
-      <button class="btn" id="btnRead" type="button">🔊 مراجعة صوتية</button>
-      <button class="btn accent" id="btnReadStop" type="button" hidden>⏹ إيقاف</button>
+      <button class="btn" id="btnRead" type="button"><svg class="ic" aria-hidden="true"><use href="#i-voice"/></svg> مراجعة صوتية</button>
+      <button class="btn accent" id="btnReadStop" type="button" hidden><svg class="ic" aria-hidden="true"><use href="#i-stop"/></svg> إيقاف</button>
       <select class="input" id="readRate" aria-label="سرعة القراءة"><option value="0.75">بطيء</option><option value="1" selected>عادي</option><option value="1.25">سريع</option><option value="1.6">أسرع</option></select>
       <label><input type="checkbox" id="readNames" checked> مع الأسماء</label>
       <span class="vsep"></span>
-      <button class="btn" id="btnFill" type="button">⬇ تعبئة العمود</button>
-      <button class="btn" id="btnMiss" type="button">⤓ أول خانة ناقصة</button>
-      <button class="btn" id="btnUndo" type="button" disabled>↶ تراجع</button>
+      <button class="btn" id="btnFill" type="button"><svg class="ic" aria-hidden="true"><use href="#i-fill"/></svg> تعبئة العمود</button>
+      <button class="btn" id="btnMiss" type="button"><svg class="ic" aria-hidden="true"><use href="#i-miss"/></svg> أول خانة ناقصة</button>
+      <button class="btn" id="btnUndo" type="button" disabled><svg class="ic" aria-hidden="true"><use href="#i-undo"/></svg> تراجع</button>
       <span class="vsep"></span>
-      <button class="btn" id="btnPhoto" type="button">📷 من صورة الكشف</button>
+      <button class="btn" id="btnPhoto" type="button"><svg class="ic" aria-hidden="true"><use href="#i-cam"/></svg> من صورة الكشف</button>
     </div>
     <div class="fillpop" id="fillPop" hidden>تعبئة <b id="fillName"></b> بالدرجة
       <input class="input num" id="fillVal" inputmode="decimal" placeholder="5">
       <label><input type="checkbox" id="fillAll"> استبدال الدرجات الموجودة أيضًا</label>
       <button class="btn primary" id="fillGo" type="button">تعبئة</button><button class="btn ghost" id="fillCancel" type="button">إلغاء</button></div>
     <div class="tablewrap"><table class="grid" id="grid">${head}<tbody>${body}</tbody></table></div>
-    <div class="hint">🔊 «مراجعة صوتية» تقرأ درجات البند المختار طالبًا طالبًا · الإطار البرتقالي = خانة ناقصة في بند بدأ رصده · Ctrl/⌘+Z للتراجع · Enter أو ↓ للانتقال للطالب التالي · ← → للتنقل بين البنود · اكتب «غ» للغياب · يمكنك نسخ عمود كامل من Excel ولصقه في أول خانة · الدرجة الحرفية تظهر بعد إدخال درجة الاختبار.</div>`;
+    <div class="hint">«مراجعة صوتية» تقرأ درجات البند المختار طالبًا طالبًا · الإطار البرتقالي = خانة ناقصة في بند بدأ رصده · Ctrl/⌘+Z للتراجع · Enter أو ↓ للانتقال للطالب التالي · ← → للتنقل بين البنود · اكتب «غ» للغياب · يمكنك نسخ عمود كامل من Excel ولصقه في أول خانة · الدرجة الحرفية تظهر بعد إدخال درجة الاختبار.</div>`;
   const g=$("#grid");
   g.addEventListener("input",e=>{const i=e.target;if(i.tagName==="INPUT")commit(c,i)});
   g.addEventListener("keydown",e=>gridKeys(e));
@@ -1377,7 +1543,7 @@ function renderST(){
   
   $("#stOv").innerHTML=items.map(it=>`<span class="ov${it.name?" nm":""}" style="${it.name?`right:${(1-it.x/STG.W)*100}%`:`left:${it.x/STG.W*100}%`};top:${it.y/STG.H*100}%;font-size:${it.size/STG.W*100}cqw">${esc(it.t)}</span>`).join("");
   if(items.length)$("#stOv").querySelectorAll(".ov.nm").forEach(e=>{e.style.transform="translate(0,-50%)"});
-  $("#stNote").innerHTML=notes.map(n=>`<div>⚠ ${esc(n)}</div>`).join("");
+  $("#stNote").innerHTML=notes.map(n=>`<div>⚠︎ ${esc(n)}</div>`).join("");
 }
 
 
@@ -1568,7 +1734,7 @@ function renderDash(){
     cls.forEach((c,i)=>{const f=classFill(c);
       const started=DGROUPS.filter(g=>f[g]!=null&&f[g]>0&&f[g]<100);
       if(started.length)(rem[t]=rem[t]||[]).push(`${c.grade}: ${started.map(g=>`${g} (${Math.round(f[g])}%)`).join("، ")}`);
-      rows+=`<tr>${i===0?`<td class="t" rowspan="${cls.length}" dir="ltr" style="text-align:right">${esc(AR_TEACHER[t]||t)}<br><button class="btn small" data-rem="${esc(t)}" style="margin-top:6px">📨 تذكير واتساب</button></td>`:""}<td class="num">${esc(c.grade)}</td>${DGROUPS.map(g=>pcell(f[g])).join("")}</tr>`});
+      rows+=`<tr>${i===0?`<td class="t" rowspan="${cls.length}" dir="ltr" style="text-align:right">${esc(AR_TEACHER[t]||t)}<br><button class="btn small" data-rem="${esc(t)}" style="margin-top:6px"><svg class="ic" aria-hidden="true"><use href="#i-msg"/></svg> تذكير واتساب</button></td>`:""}<td class="num">${esc(c.grade)}</td>${DGROUPS.map(g=>pcell(f[g])).join("")}</tr>`});
   });
   $("#dashBody").innerHTML=`<div class="dashbar"><div class="seg"><button aria-pressed="${UId.sem===1}" data-sem="1">الفصل الأول</button><button aria-pressed="${UId.sem===2}" data-sem="2">الفصل الثاني</button></div>
     <span class="small muted">نسبة الخانات المرصودة في كل بند. البرتقالي = بدأ رصده ولم يكتمل.</span></div>
@@ -1693,7 +1859,7 @@ function applyParsed(parsed,skipped,wbB64,fileName,stamp){
     
     parsed.filter(p=>p.sem===2).forEach(p=>{const s1=parsed.find(x=>x.grade===p.grade&&x.sem===1);if(s1&&s1.students.length!==p.students.length)warns.push(`الصف ${p.grade}: ${s1.students.length} طالبًا في الفصل الأول و${p.students.length} في الفصل الثاني — تأكد من القائمتين.`)});
     rep.innerHTML=`<div><b>✓ قُرئت ${parsed.length} ورقة</b> · ${parsed.reduce((a,p)=>a+p.students.length,0)} اسمًا · ${tNames.length} معلمين${kept?` · احتُفظ بـ ${kept} درجة مُدخلة سابقًا`:""}</div>`+
-      warns.map(w=>`<div class="w">⚠ ${esc(w)}</div>`).join("")+skipped.map(s=>`<div class="muted">تجاوزت: ${esc(s)}</div>`).join("");
+      warns.map(w=>`<div class="w">⚠︎ ${esc(w)}</div>`).join("")+skipped.map(s=>`<div class="muted">تجاوزت: ${esc(s)}</div>`).join("");
     renderTeachers();
     $("#demoNote").hidden=true;
     return true;
@@ -1713,7 +1879,7 @@ function applyParsed(parsed,skipped,wbB64,fileName,stamp){
 
 
 
-load();buildPad();$("#demoNote").hidden=!DB.demo||!!window.claude;initShared();
+load();buildPad();$("#demoNote").hidden=!DB.demo||!!window.claude;initShared().then(()=>resumeSession());
 
 
 (async()=>{const E=window.GB_EMBED;if(!E||DB.embedStamp===E.stamp)return;

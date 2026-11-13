@@ -1,0 +1,133 @@
+/* ===== 1.4 «دفتر المعلم» — تصميم وتنفيذ: أ. أحمد بن علي البلوشي — جميع الحقوق محفوظة © 2026 =====
+   Paper, ink and a teacher's red pen; the cover band on top in the deep sea colour of Sohar.
+   This layer only restyles: every id, class and behaviour of 1.2.1 stays as it was. */
+:root{
+  --paper:#f4eee1; --surface:#fffcf5; --sunk:#efe7d6; --line:#e2d7c1; --rule:#ebe2cf;
+  --ink:#1d2b3a; --ink-2:#4e5b6b; --ink-3:#878b93;
+  --top:#0f3d4a; --top-ink:#f6f0e3;
+  --brand:#0f3d4a; --brand-ink:#fffcf5;
+  --accent:#a8322a; --accent-soft:#f6e3dd; --focus:#2c5aa0;
+  --A:#2f6e46; --B:#2c5aa0; --C:#946600; --D:#c5620f; --F:#a8322a;
+  --k-clt1:#dcd5ee; --k-clt2:#f0d8c6; --k-spk:#d1e3ea; --k-rdg:#d6e7cd; --k-wrt:#eee1b0; --k-gv:#ebd2db;
+  --k-ca:#efe4bb; --k-test:#d3e4c4; --k-tot:#d2dae9;
+  --display:"Amiri","IBM Plex Sans Arabic",serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#12161d; --surface:#191e27; --sunk:#212734; --line:#2e3545; --rule:#222937;
+  --ink:#ece5d5; --ink-2:#b6af9f; --ink-3:#878377;
+  --top:#0b2e38; --top-ink:#ece5d5;
+  --brand:#3d8798; --brand-ink:#0f1318;
+  --accent:#e0705c; --accent-soft:#3b2421; --focus:#8fb0ea;
+  --A:#6dbb88; --B:#8fb0ea; --C:#d9b23a; --D:#e88a45; --F:#ef6b5e;
+  --k-clt1:#3a3666; --k-clt2:#5e3e2d; --k-spk:#244b58; --k-rdg:#2e5329; --k-wrt:#574c1f; --k-gv:#583046;
+  --k-ca:#544a1b; --k-test:#334f28; --k-tot:#323f56;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#12161d; --surface:#191e27; --sunk:#212734; --line:#2e3545; --rule:#222937;
+  --ink:#ece5d5; --ink-2:#b6af9f; --ink-3:#878377;
+  --top:#0b2e38; --top-ink:#ece5d5;
+  --brand:#3d8798; --brand-ink:#0f1318;
+  --accent:#e0705c; --accent-soft:#3b2421; --focus:#8fb0ea;
+  --A:#6dbb88; --B:#8fb0ea; --C:#d9b23a; --D:#e88a45; --F:#ef6b5e;
+  --k-clt1:#3a3666; --k-clt2:#5e3e2d; --k-spk:#244b58; --k-rdg:#2e5329; --k-wrt:#574c1f; --k-gv:#583046;
+  --k-ca:#544a1b; --k-test:#334f28; --k-tot:#323f56;
+  color-scheme:dark}
+
+body{background:var(--paper)}
+h1,h2,h3{font-family:var(--display);font-weight:700}
+.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.btn{border-radius:6px}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.input{border-radius:6px}
+
+/* the cover band, with the red double rule of an account book under it */
+.topbar{background:var(--top);color:var(--top-ink);border-bottom:4px double var(--accent)}
+.topbar h1{font-size:23px;color:var(--top-ink)}
+.topbar .btn{background:transparent;border-color:color-mix(in srgb,var(--top-ink) 32%,transparent);color:var(--top-ink)}
+.topbar .btn:hover{background:color-mix(in srgb,var(--top-ink) 10%,transparent);border-color:color-mix(in srgb,var(--top-ink) 55%,transparent)}
+
+/* login: a ruled page with a red margin line */
+.login-card{position:relative;overflow:hidden;border-radius:10px;padding:0 0 16px;gap:16px;
+  background-color:var(--surface);background-image:repeating-linear-gradient(to bottom,transparent 0 31px,var(--rule) 31px 32px);
+  box-shadow:0 1px 0 var(--line),0 18px 36px -24px rgba(29,43,58,.45)}
+.login-card::before{content:"";position:absolute;top:0;bottom:0;right:22px;border-right:1.5px solid color-mix(in srgb,var(--accent) 50%,transparent)}
+.login-card>*{position:relative;margin-right:38px;margin-left:24px}
+/* the cover band carries the school's own heading, as on its official forms */
+.login-card>.login-head{margin:0;padding:16px 24px 13px;background:var(--top);color:var(--top-ink);border-bottom:4px double var(--accent);text-align:center}
+.dibaja{display:grid;font-family:var(--display);font-size:14px;line-height:1.5;color:color-mix(in srgb,var(--top-ink) 80%,transparent)}
+.dibaja b{margin-top:3px;font-size:17px;font-weight:700;color:var(--top-ink);text-wrap:balance}
+.nw{white-space:nowrap}
+/* the title sits on the page, with the stamp pressed beside it */
+.login-title{display:grid;grid-template-columns:1fr auto;grid-template-areas:"t m" "s m";align-items:center;column-gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.login-title h1{grid-area:t;font-size:31px!important;color:var(--ink)}
+.login-title>.muted{grid-area:s}
+.login-title .stamp{grid-area:m;width:56px;height:56px;color:var(--brand);transform:rotate(-8deg)}
+.pin-dots span{border-color:var(--ink)}
+.pin-dots span.on{background:var(--ink)}
+.pad{gap:9px}
+.pad button{height:54px;border-radius:6px;background:var(--surface);border:1px solid var(--line);box-shadow:0 1px 0 var(--line);color:var(--ink);font-weight:700}
+.grid input{font-weight:600}
+.pad button:hover{border-color:var(--ink-3)}
+#btnInstall{color:var(--accent);font-weight:600}
+.demo-note{border-radius:6px}
+
+/* sign-off: the designer, his calligraphic mark in the middle, the principal */
+.credit{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px 12px;border-top:1px solid var(--line);padding-top:12px}
+.sign{display:grid;justify-items:center;text-align:center;font-size:13px;line-height:1.6;color:var(--ink-2)}
+.sign b{font-size:14px;line-height:1.5;font-weight:600;color:var(--ink)}
+.credit .sig{justify-self:center}
+.rights{grid-column:1/-1;text-align:center;font-size:11px;color:var(--ink-3)}
+.sig{display:block;flex:none;width:38px;height:58px;background:var(--ink);opacity:.72;
+  -webkit-mask:url(signature.png) center/contain no-repeat;mask:url(signature.png) center/contain no-repeat}
+.credit-app{display:flex;align-items:center;justify-content:center;gap:10px;padding-block:10px 22px;font-size:11.5px;color:var(--ink-3);border-top:1px solid var(--line)}
+.credit-app .sig{width:22px;height:34px;opacity:.6}
+
+/* app */
+.chip{border-radius:6px;background:var(--surface)}
+.chip[aria-pressed="true"]{background:var(--top);border-color:var(--top);color:var(--top-ink)}
+.classhead h2{font-size:30px}
+.tab{font-weight:600}
+.tab[aria-selected="true"]{border-color:var(--accent)}
+.card,.kpi{border-radius:8px}
+.kpi b{font-family:var(--display);font-size:30px}
+.tablewrap{border-radius:6px}
+.grid thead tr.g th{font-family:var(--display);font-size:14px;font-weight:700}
+.gridtools2,.fillpop{border-radius:8px}
+.modal .card{border-radius:10px}
+.toast,.tip{border-radius:8px}
+/* the letter grade, circled in pen as a teacher would */
+.lg{display:inline-flex;align-items:center;justify-content:center;width:25px;min-width:25px;height:25px;padding:0;border-radius:50%;
+  background:transparent!important;border:1.6px solid currentColor;font:700 14px/1 var(--display)}
+.lg.A{color:var(--A)}.lg.B{color:var(--B)}.lg.C{color:var(--C)}.lg.D{color:var(--D)}.lg.F{color:var(--F)}
+
+/* phone: the grades come first — one tidy row of tools that scrolls sideways */
+@media (max-width:640px){
+  .topbar .wrap{padding-block:8px;gap:4px 10px}
+  .topbar h1{font-size:20px}
+  .topbar .who{gap:6px}
+  .topbar .btn{padding:5px 10px;font-size:13px}
+  .login-card>*{margin-right:34px;margin-left:18px}
+  .login-card>.login-head{padding:13px 16px 11px}
+  .dibaja{font-size:12.5px}
+  .dibaja b{font-size:15.5px}
+  .login-title h1{font-size:27px!important}
+  .login-title .stamp{width:48px;height:48px}
+  .credit{column-gap:8px}
+  .sign{font-size:12px}
+  .sign b{font-size:12.5px}
+  .rail{padding-block:10px 2px}
+  .classhead{padding-block:6px 8px;gap:2px 12px}
+  .classhead h2{font-size:25px}
+  .meta{gap:4px 10px;font-size:12px}
+  .tab{padding:8px 12px}
+  .panel{padding-block:12px 28px}
+  .gridtools{gap:6px 10px;margin-bottom:8px}
+  .gridtools .progress{flex-basis:100%;min-width:0}
+  .gridtools2{flex-wrap:nowrap;overflow-x:auto;padding:6px 8px;margin-bottom:8px;scrollbar-width:none;
+    -webkit-mask-image:linear-gradient(to left,transparent 0,#000 28px);mask-image:linear-gradient(to left,transparent 0,#000 28px)}
+  .gridtools2::-webkit-scrollbar{display:none}
+  .gridtools2>*{flex:none}
+  .gridtools2 .btn{padding:6px 10px;font-size:13px}
+  .credit-app{flex-direction:column;gap:4px;text-align:center}
+}
