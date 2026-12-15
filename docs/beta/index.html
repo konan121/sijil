@@ -141,8 +141,7 @@ table.grid{border-collapse:separate;border-spacing:0;width:100%;direction:ltr;fo
 .grid input.ab{color:var(--D)}
 .grid td.calc{font-family:var(--mono);background:var(--sunk);min-width:52px;padding:0 6px;font-weight:600}
 .grid td.test{background:color-mix(in srgb,var(--k-test) var(--mix2),var(--surface))}
-.grid td.k-ca.low,.grid td.test.low{background:#d93025!important;color:#fff!important;font-weight:800}
-.grid td.test.low input{color:#fff!important;font-weight:800}
+.grid td.k-ca.low{background:#d93025!important;color:#fff!important;font-weight:800}
 .grid th.test{background:var(--k-test)}
 .grid th.k-clt1{background:var(--k-clt1)}.grid td.k-clt1{background:color-mix(in srgb,var(--k-clt1) var(--mix),var(--surface))}
 .grid th.k-clt2{background:var(--k-clt2)}.grid td.k-clt2{background:color-mix(in srgb,var(--k-clt2) var(--mix),var(--surface))}
@@ -1026,10 +1025,8 @@ function shortSub(k){
   return k.label.split("·")[1]||k.label;
 }
 const dispLabel=k=>{const g=k.label.split("·")[0];const sh=shortSub(k);return sh===g?g:g+" "+sh};
-// red flag: grades 5-9 only (grade 10: CA only). CA counts once every item is entered.
-const lowLim=c=>parseInt(toLatinDigits(c.grade),10)<=9?{ca:43,test:30}:{ca:30,test:null};
-const caLow=(c,s,st)=>{const L=lowLim(c);return !!L&&c.comps.every(k=>s.m[k.key]!=null&&s.m[k.key]!=="")&&st.ca<L.ca};
-const testLow=(c,s)=>{const L=lowLim(c);return !!L&&L.test!=null&&typeof s.test==="number"&&s.test<L.test};
+const caLowAt=c=>parseInt(toLatinDigits(c.grade),10)<=9?43:30;
+const caLow=(c,s,st)=>c.comps.every(k=>s.m[k.key]!=null&&s.m[k.key]!=="")&&st.ca<caLowAt(c);
 function renderGrid(c){
   const S=classStats(c);
   const groups=[];c.comps.forEach(k=>{const g=groups[groups.length-1];if(g&&g.name===k.group)g.n++;else groups.push({name:k.group,n:1})});
@@ -1041,7 +1038,7 @@ function renderGrid(c){
     const st=stuStats(c,s);
     return `<tr data-r="${ri}"><td class="sn">${ri+1}</td><td class="nm" title="${esc(s.name)}">${esc(s.name)}</td>${
       c.comps.map((k,ci)=>cellInput(s.m[k.key],ri,ci,k.max,kcls(k.group))).join("")
-    }<td class="calc k-ca${caLow(c,s,st)?" low":""}" id="ca${ri}">${fmt(st.ca,st.any)}</td>${cellInput(s.test,ri,c.comps.length,c.testMax,"test"+(testLow(c,s)?" low":""))}<td class="calc k-tot" id="tt${ri}">${st.hasTest?fmt(st.total,1):"—"}</td><td class="calc" id="lg${ri}">${st.hasTest?`<span class="lg ${letterOf(st.total)}">${letterOf(st.total)}</span>`:"—"}</td></tr>`}).join("");
+    }<td class="calc k-ca${caLow(c,s,st)?" low":""}" id="ca${ri}">${fmt(st.ca,st.any)}</td>${cellInput(s.test,ri,c.comps.length,c.testMax,"test")}<td class="calc k-tot" id="tt${ri}">${st.hasTest?fmt(st.total,1):"—"}</td><td class="calc" id="lg${ri}">${st.hasTest?`<span class="lg ${letterOf(st.total)}">${letterOf(st.total)}</span>`:"—"}</td></tr>`}).join("");
   $("#panel").innerHTML=`
     <div class="gridtools">
       <button class="btn primary" id="btnSaveNow" type="button">حفظ الدرجات</button>
@@ -1109,7 +1106,6 @@ function commit(c,inp,force){
   updatePending();
   const st=stuStats(c,s);
   $("#ca"+ri).textContent=fmt(st.ca,st.any);$("#ca"+ri).classList.toggle("low",caLow(c,s,st));
-  {const ti=document.querySelector(`#grid input[data-r="${ri}"][data-c="${c.comps.length}"]`);if(ti)ti.closest("td").classList.toggle("low",testLow(c,s))}
   $("#tt"+ri).textContent=st.hasTest?fmt(st.total,1):"—";
   $("#lg"+ri).innerHTML=st.hasTest?`<span class="lg ${letterOf(st.total)}">${letterOf(st.total)}</span>`:"—";
   const S=classStats(c);$("#progBar").style.width=S.complete+"%";$("#progTxt").textContent=Math.round(S.complete)+"%";

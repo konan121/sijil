@@ -115,22 +115,19 @@ REPLACEMENTS = [
     ("focus listeners", LISTEN_OLD, LISTEN_NEW),
     ("hint", "اكتب «غ» للغياب ·", "اكتب «غ» للغياب · الدرجات أعداد صحيحة فقط ولا تتجاوز حدّ الخانة ·"),
     ("fill hint", "toast(`اكتب درجة من 0 إلى ${max} أو «غ»`)", "toast(`اكتب عددًا صحيحًا من 0 إلى ${max} أو «غ»`)"),
-    # ---- 3. red flag for low results (grades 5-9: continuous assessment below 43 of 60, exam below 30 of 40; grade 10: continuous assessment below 30 of 40, no exam limit) ----
+    # ---- 3. red flag on the continuous-assessment total only (the exam is NOT part of the condition):
+    #         grades 5-9 below 43 of 60, grade 10 below 30 of 40; shown once every item is entered ----
+    ("low helpers", "function renderGrid(c){",
+     "const caLowAt=c=>parseInt(toLatinDigits(c.grade),10)<=9?43:30;\n"
+     "const caLow=(c,s,st)=>c.comps.every(k=>s.m[k.key]!=null&&s.m[k.key]!==\"\")&&st.ca<caLowAt(c);\n"
+     "function renderGrid(c){"),
     ("low css", ".grid td.test{background:color-mix(in srgb,var(--k-test) var(--mix2),var(--surface))}",
      ".grid td.test{background:color-mix(in srgb,var(--k-test) var(--mix2),var(--surface))}\n"
-     ".grid td.k-ca.low,.grid td.test.low{background:#d93025!important;color:#fff!important;font-weight:800}\n"
-     ".grid td.test.low input{color:#fff!important;font-weight:800}"),
-    ("low helpers", "function renderGrid(c){",
-     "// red flag: grades 5-9 only (grade 10: CA only). CA counts once every item is entered.\n"
-     "const lowLim=c=>parseInt(toLatinDigits(c.grade),10)<=9?{ca:43,test:30}:{ca:30,test:null};\n"
-     "const caLow=(c,s,st)=>{const L=lowLim(c);return !!L&&c.comps.every(k=>s.m[k.key]!=null&&s.m[k.key]!==\"\")&&st.ca<L.ca};\n"
-     "const testLow=(c,s)=>{const L=lowLim(c);return !!L&&L.test!=null&&typeof s.test===\"number\"&&s.test<L.test};\n"
-     "function renderGrid(c){"),
-    ("low render", '}<td class="calc k-ca" id="ca${ri}">${fmt(st.ca,st.any)}</td>${cellInput(s.test,ri,c.comps.length,c.testMax,"test")}',
-     '}<td class="calc k-ca${caLow(c,s,st)?" low":""}" id="ca${ri}">${fmt(st.ca,st.any)}</td>${cellInput(s.test,ri,c.comps.length,c.testMax,"test"+(testLow(c,s)?" low":""))}'),
+     ".grid td.k-ca.low{background:#d93025!important;color:#fff!important;font-weight:800}"),
+    ("low render", '}<td class="calc k-ca" id="ca${ri}">${fmt(st.ca,st.any)}</td>',
+     '}<td class="calc k-ca${caLow(c,s,st)?" low":""}" id="ca${ri}">${fmt(st.ca,st.any)}</td>'),
     ("low live", '  $("#ca"+ri).textContent=fmt(st.ca,st.any);',
-     '  $("#ca"+ri).textContent=fmt(st.ca,st.any);$("#ca"+ri).classList.toggle("low",caLow(c,s,st));\n'
-     '  {const ti=document.querySelector(`#grid input[data-r="${ri}"][data-c="${c.comps.length}"]`);if(ti)ti.closest("td").classList.toggle("low",testLow(c,s))}'),
+     '  $("#ca"+ri).textContent=fmt(st.ca,st.any);$("#ca"+ri).classList.toggle("low",caLow(c,s,st));'),
     # ---- 2. portal bridge ----
     ("UI state", 'portalPreset:"ca",portalTarget:"noor",portalCols:null};', 'portalPreset:"ca",portalTarget:"sms",portalCols:null,smsKind:"ca"};'),
 ]
