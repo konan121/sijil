@@ -1026,10 +1026,10 @@ function shortSub(k){
   return k.label.split("·")[1]||k.label;
 }
 const dispLabel=k=>{const g=k.label.split("·")[0];const sh=shortSub(k);return sh===g?g:g+" "+sh};
-// red flag: grades 5-9 only (grade 10 has no agreed limits yet). CA counts once every item is entered.
-const lowLim=c=>parseInt(toLatinDigits(c.grade),10)<=9?{ca:42,test:30}:null;
+// red flag: grades 5-9 only (grade 10: CA only). CA counts once every item is entered.
+const lowLim=c=>parseInt(toLatinDigits(c.grade),10)<=9?{ca:43,test:30}:{ca:30,test:null};
 const caLow=(c,s,st)=>{const L=lowLim(c);return !!L&&c.comps.every(k=>s.m[k.key]!=null&&s.m[k.key]!=="")&&st.ca<L.ca};
-const testLow=(c,s)=>{const L=lowLim(c);return !!L&&typeof s.test==="number"&&s.test<L.test};
+const testLow=(c,s)=>{const L=lowLim(c);return !!L&&L.test!=null&&typeof s.test==="number"&&s.test<L.test};
 function renderGrid(c){
   const S=classStats(c);
   const groups=[];c.comps.forEach(k=>{const g=groups[groups.length-1];if(g&&g.name===k.group)g.n++;else groups.push({name:k.group,n:1})});
