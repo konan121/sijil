@@ -48,6 +48,7 @@ function gbBridge(){
   function line(t,color){var p=document.createElement("div");p.textContent=t;if(color)p.style.color=color;q("s").appendChild(p)}
   function tok(n){return String(n||"").toLowerCase().replace(/-/g," ").split(/\s+/).map(function(x){return x.replace(/[^a-z]/g,"")}).filter(function(x){return x&&x!=="al"}).map(function(x){return x.replace(/^al(?=[a-z]{3,})/,"")})}
   function score(a,b){var s=0;a.forEach(function(x){if(b.indexOf(x)>=0)s++});if(a[0]===b[0]&&a[a.length-1]===b[b.length-1])s+=10;return s}
+  function shared(a,b){var pool=b.slice(),n=0;a.forEach(function(x){var i=pool.indexOf(x);if(i>=0){n++;pool.splice(i,1)}});return n}
   function getJ(u){return fetch(u,{credentials:"include",headers:{"X-Requested-With":"XMLHttpRequest","Accept":"application/json"}}).then(function(r){return r.json()})}
   function noor(d,fill){
     var ge=document.getElementById("gradeEntry"),tbl=ge&&ge.querySelector("table");
@@ -62,16 +63,24 @@ function gbBridge(){
       return ls.length>1?Promise.all(ls.map(function(l){return getJ(location.pathname+"?lecture_id="+l.id)})):[j];
     }).then(function(list){
       var num={};list.forEach(function(j){(j.data.students||[]).forEach(function(s){var S=s.Student||{},U=s.User||{};num[String(S.number)]=tok(U.name_eng||[S.english_first_name,S.english_father_name,S.english_family_name].join(" "))})});
-      var R=[].map.call(tbl.querySelectorAll("tbody tr"),function(tr){var sm=tr.querySelector("small");var k=sm?sm.textContent.trim():"";return {tr:tr,tk:num[k]||[]}});
-      q("s").innerHTML="";var used=[],matched=0,unm=[],amb=[],n=0,skipRO=0,missCol={},plan=[];
+      var R=[].map.call(tbl.querySelectorAll("tbody tr"),function(tr){var sm=tr.querySelector("small");var k=sm?sm.textContent.trim():"";return {tr:tr,tk:num[k]||[],nm:cellName(tr)}});
+      q("s").innerHTML="";var used=[],matched=0,unm=[],amb=[],left=[],part=[],n=0,skipRO=0,missCol={},plan=[];
       d.rows.forEach(function(p){
         var best=-1,bi=-1,tie=false;
         R.forEach(function(r,i){if(used.indexOf(i)>=0||!r.tk.length)return;var sc=score(p.tk,r.tk);if(sc>best){best=sc;bi=i;tie=false}else if(sc===best)tie=true});
-        if(bi<0||best<12){unm.push(p.n+". "+p.name);return}
+        if(bi<0||best<12){unm.push(p.n+". "+p.name);left.push(p);return}
         if(tie){amb.push(p.n+". "+p.name);return}
         used.push(bi);matched++;plan.push([p,R[bi]]);
       });
       
+      // second pass, leftovers only (a different family name, or no English name in Noor): the first name must be equal and at least three name parts shared, in English or in Arabic; a single best candidate only; always listed for review
+      left.forEach(function(p){var best=0,bi=-1,tie=false;
+        R.forEach(function(r,i){if(used.indexOf(i)>=0)return;var sc=0,a=arTok(p.ar),b=arTok(r.nm);
+          if(r.tk.length&&p.tk.length&&p.tk[0]===r.tk[0])sc=Math.max(sc,shared(p.tk,r.tk));
+          if(a.length&&b.length&&a[0]===b[0])sc=Math.max(sc,shared(a,b));
+          if(sc>=3){if(sc>best){best=sc;bi=i;tie=false}else if(sc===best)tie=true}});
+        if(bi<0||tie)return;used.push(bi);matched++;plan.push([p,R[bi]]);part.push(p.n+". "+p.name+" ⇄ "+(R[bi].nm||R[bi].tk.join(" ")))});
+      unm=left.filter(function(p){return !plan.some(function(z){return z[0]===p})}).map(function(p){return p.n+". "+p.name});
       var okRatio=matched>=Math.ceil(d.rows.length*0.8);
       if(fill&&!okRatio){line("أُوقفت التعبئة: تطابق "+matched+" من "+d.rows.length+" فقط. تأكد أنك في تبويب الصف "+d.cls+".","#c2362f");return}
       plan.forEach(function(x){var p=x[0],r=x[1];r.tr.style.outline="2px solid "+(fill?"#1f8a5b":"#e0a100");
@@ -85,6 +94,7 @@ function gbBridge(){
       line("الصف "+d.cls+": تطابق "+matched+" من "+d.rows.length+" طالبًا · صفوف الصفحة: "+R.length,matched===d.rows.length?"#1f8a5b":"#b8681a");
       if(!matched)line("لا تطابق إطلاقًا: تأكد أنك في تبويب الشعبة الصحيحة.","#c2362f");
       if(unm.length)line("لم يُطابَق: "+unm.join("، "),"#c2362f");
+      if(part.length)line("تطابق جزئي بالاسم، راجعه قبل الحفظ ("+part.length+"): "+part.join("؛ "),"#b8681a");
       if(amb.length)line("تشابه أسماء، لم يُعبَّأ: "+amb.join("، "),"#c2362f");
       var mc=Object.keys(missCol);if(mc.length)line("أعمدة غير موجودة في الصفحة: "+mc.join("، "),"#c2362f");
       if(skipRO)line("تُركت "+skipRO+" خانة مقفلة (مرتبطة بواجب).","#4b5f59");

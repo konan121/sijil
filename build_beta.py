@@ -128,6 +128,8 @@ REPLACEMENTS = [
      '}<td class="calc k-ca${caLow(c,s,st)?" low":""}" id="ca${ri}">${fmt(st.ca,st.any)}</td>'),
     ("low live", '  $("#ca"+ri).textContent=fmt(st.ca,st.any);',
      '  $("#ca"+ri).textContent=fmt(st.ca,st.any);$("#ca"+ri).classList.toggle("low",caLow(c,s,st));'),
+    ("noor payload carries the Arabic name", "return {n:i+1,name:s.name,tk:nameTokens(s.name),v}})};",
+     "return {n:i+1,name:s.name,tk:nameTokens(s.name),ar:s.ar||undefined,v}})};"),
     # ---- 2. portal bridge ----
     ("UI state", 'portalPreset:"ca",portalTarget:"noor",portalCols:null};', 'portalPreset:"ca",portalTarget:"sms",portalCols:null,smsKind:"ca"};'),
 ]
