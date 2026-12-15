@@ -1,0 +1,18 @@
+  <div class="card bridge">
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><h3 style="margin:0">رفع الدرجات بضغطة: جسر الرصد</h3><span class="badge">تجريبي</span></div>
+    <p class="muted small" style="margin:0">${UI.portalTarget==="noor"?"في نور يطابق الجسر كل طالب باسمه الإنجليزي المسجّل في المنصة (لا بالترتيب)، ويملأ كل عمود حسب اسمه. أنت تراجع وتضغط «حفظ جميع الدرجات».":"في البوابة التعليمية يطابق الجسر كل طالب باسمه العربي (دون كلمة «بن»)، ولا يملأ بالترتيب أبدًا، ويتوقف إن اختلفت الدرجة العظمى أو نوع الامتحان. أنت تراجع وتضغط «حفظ» في البوابة."} لا كلمات مرور ولا بيانات تمر عبر أي خادم.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+      <div class="seg" id="segTarget"><button data-v="sms" aria-pressed="${UI.portalTarget==="sms"}">البوابة التعليمية</button><button data-v="noor" aria-pressed="${UI.portalTarget==="noor"}">منصة نور</button></div>
+      ${UI.portalTarget==="sms"?`<div class="seg" id="segKind"><button data-v="ca" aria-pressed="${UI.smsKind==="ca"}">التقويم المستمر</button><button data-v="test" aria-pressed="${UI.smsKind==="test"}">امتحان نهاية الفصل</button></div>`:`<div class="seg" id="segPreset"><button data-v="ca" aria-pressed="${UI.portalPreset==="ca"}">التقويم المستمر</button><button data-v="test" aria-pressed="${UI.portalPreset==="test"}">الاختبار النهائي</button><button data-v="all" aria-pressed="${UI.portalPreset==="all"}">الكل</button></div>`}
+    </div>
+    ${UI.portalTarget==="noor"?`<div class="field"><label>أعمدة نور التي ستُعبّأ (Short Test 1 = CLT1 كاملًا، Short Test 2 = CLT2 كاملًا)</label>
+      <div class="colpick" id="colPick">${pickOptions(c).map(o=>`<label><input type="checkbox" value="${o.key}" ${UI.portalCols.keys.includes(o.key)?"checked":""}>${esc(o.label)}</label>`).join("")}</div></div>`:smsSummary(c)}
+    <ol class="steps">
+      <li>مرة واحدة فقط: اسحب الزر <a class="bm" id="bm" href="#">⇪ جسر الرصد</a> إلى شريط الإشارات المرجعية في المتصفح.</li>
+      <li>اضغط <button class="btn accent" id="copyPayload" style="padding:4px 12px">نسخ بيانات ${esc(c.grade)}</button> (${S.n} طالبًا).</li>
+      ${UI.portalTarget==="noor"?`<li>في نور افتح «رصد و متابعة الأداء» ← إدخال الدرجات، واختر تبويب الشعبة نفسها إن وُجدت تبويبات، ثم اضغط «جسر الرصد».</li>
+      <li>الصق البيانات واضغط «معاينة»: يظهر عدد الطلاب المتطابقين وأسماء من لم يُطابَق. ثم «تعبئة» وراجع واضغط «حفظ جميع الدرجات».</li>`:`<li>في البوابة التعليمية افتح صفحة رصد الدرجات لهذا الصف، واختر من قائمة الامتحان «${UI.smsKind==="ca"?"التقويم المستمر":"امتحان نهاية الفصل"}»، ثم اضغط «جسر الرصد».</li>
+      <li>الصق البيانات في المربع، واضغط «معاينة» لمعرفة المتطابقين ومن لم يُطابَق، ثم «تعبئة»، وراجع ثم احفظ من البوابة.</li>`}
+    </ol>
+    <details><summary class="small muted" style="cursor:pointer">عرض البيانات التي ستُنسخ</summary><pre class="payload" id="payloadPre"></pre></details>
+  </div>`;
