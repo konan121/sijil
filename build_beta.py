@@ -115,6 +115,22 @@ REPLACEMENTS = [
     ("focus listeners", LISTEN_OLD, LISTEN_NEW),
     ("hint", "اكتب «غ» للغياب ·", "اكتب «غ» للغياب · الدرجات أعداد صحيحة فقط ولا تتجاوز حدّ الخانة ·"),
     ("fill hint", "toast(`اكتب درجة من 0 إلى ${max} أو «غ»`)", "toast(`اكتب عددًا صحيحًا من 0 إلى ${max} أو «غ»`)"),
+    # ---- 3. red flag for low results (grades 5-9: continuous assessment below 42 of 60, exam below 30 of 40) ----
+    ("low css", ".grid td.test{background:color-mix(in srgb,var(--k-test) var(--mix2),var(--surface))}",
+     ".grid td.test{background:color-mix(in srgb,var(--k-test) var(--mix2),var(--surface))}\n"
+     ".grid td.k-ca.low,.grid td.test.low{background:#d93025!important;color:#fff!important;font-weight:800}\n"
+     ".grid td.test.low input{color:#fff!important;font-weight:800}"),
+    ("low helpers", "function renderGrid(c){",
+     "// red flag: grades 5-9 only (grade 10 has no agreed limits yet). CA counts once every item is entered.\n"
+     "const lowLim=c=>parseInt(toLatinDigits(c.grade),10)<=9?{ca:42,test:30}:null;\n"
+     "const caLow=(c,s,st)=>{const L=lowLim(c);return !!L&&c.comps.every(k=>s.m[k.key]!=null&&s.m[k.key]!==\"\")&&st.ca<L.ca};\n"
+     "const testLow=(c,s)=>{const L=lowLim(c);return !!L&&typeof s.test===\"number\"&&s.test<L.test};\n"
+     "function renderGrid(c){"),
+    ("low render", '}<td class="calc k-ca" id="ca${ri}">${fmt(st.ca,st.any)}</td>${cellInput(s.test,ri,c.comps.length,c.testMax,"test")}',
+     '}<td class="calc k-ca${caLow(c,s,st)?" low":""}" id="ca${ri}">${fmt(st.ca,st.any)}</td>${cellInput(s.test,ri,c.comps.length,c.testMax,"test"+(testLow(c,s)?" low":""))}'),
+    ("low live", '  $("#ca"+ri).textContent=fmt(st.ca,st.any);',
+     '  $("#ca"+ri).textContent=fmt(st.ca,st.any);$("#ca"+ri).classList.toggle("low",caLow(c,s,st));\n'
+     '  {const ti=document.querySelector(`#grid input[data-r="${ri}"][data-c="${c.comps.length}"]`);if(ti)ti.closest("td").classList.toggle("low",testLow(c,s))}'),
     # ---- 2. portal bridge ----
     ("UI state", 'portalPreset:"ca",portalTarget:"noor",portalCols:null};', 'portalPreset:"ca",portalTarget:"sms",portalCols:null,smsKind:"ca"};'),
 ]
